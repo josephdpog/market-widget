@@ -226,7 +226,7 @@
 
         document.getElementById("widget-metrics").innerHTML = [
           metricCard("S&P 500", fmt(m.sp500.value), m.sp500.chg),
-          metricCard("공포탐욕지수", `${m.fear_greed.value ?? "-"} (${m.fear_greed.rating})`, null),
+          metricCard("VIX 변동성 지수", fmt(m.vix?.value ?? m.vix), m.vix?.chg),
           metricCard("원/달러 환율", fmt(m.usdkrw.value, "원"), m.usdkrw.chg),
           metricCard("미국 10년물 금리", fmt(m.us10y.value, "%"), m.us10y.chg),
           metricCard("코스피", fmt(m.kospi.value), m.kospi.chg),

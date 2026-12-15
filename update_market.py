@@ -23,15 +23,31 @@ def get_yf_quote(ticker):
         return None, None
 
 def get_fear_greed():
+    url = "https://production.dataviz.cnn.io/index/fearandgreed/graphdata"
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+        "Accept": "application/json, text/plain, */*",
+        "Accept-Language": "en-US,en;q=0.9",
+        "Referer": "https://edition.cnn.com/",
+        "Origin": "https://edition.cnn.com",
+    }
+    rating_map = {
+        "extreme fear": "극단적 공포",
+        "fear": "공포",
+        "neutral": "중립",
+        "greed": "탐욕",
+        "extreme greed": "극단적 탐욕",
+    }
     try:
-        url = "https://production.dataviz.cnn.io/index/fearandgreed/graphdata"
-        headers = {"User-Agent": "Mozilla/5.0"}
-        r = requests.get(url, headers=headers, timeout=10)
+        r = requests.get(url, headers=headers, timeout=15)
+        r.raise_for_status()
         data = r.json()
         score = round(data["fear_and_greed"]["score"])
-        rating = data["fear_and_greed"]["rating"]
+        raw_rating = str(data["fear_and_greed"]["rating"]).lower()
+        rating = rating_map.get(raw_rating, raw_rating)
         return score, rating
-    except Exception:
+    except Exception as e:
+        print(f"Fear & Greed fetch failed: {e}")
         return None, "확인 불가"
 
 def get_news_headlines():

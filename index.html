@@ -8,27 +8,28 @@
     :root {
       --bg: #f4f1ea;
       --paper: #fffdf9;
-      --ink: #1f2328;
-      --muted: #666d76;
-      --line: #e7e1d6;
+      --ink: #000000;
+      --muted: #333333;
+      --line: #d8d0c3;
       --accent: #b84a39;
-      --good: #256f46;
-      --good-bg: #eaf5ee;
-      --mid: #7a5c1d;
-      --mid-bg: #f8f2e1;
-      --bad: #a83232;
-      --bad-bg: #fbeceb;
+      --good: #166534;
+      --good-bg: #e6f4ea;
+      --mid: #713f12;
+      --mid-bg: #fef3c7;
+      --bad: #991b1b;
+      --bad-bg: #fee2e2;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
       background: var(--bg);
       color: var(--ink);
-      padding: 14px;
-      line-height: 1.5;
+      padding: 12px;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
     }
     body.widget-mode {
-      padding: 8px;
+      padding: 0;
       background: var(--paper);
     }
     .memo-card {
@@ -38,84 +39,84 @@
       border: 1px solid var(--line);
       border-radius: 16px;
       overflow: hidden;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.05);
     }
     body.widget-mode .memo-card {
       border: none;
-      box-shadow: none;
       border-radius: 0;
     }
     .calendar-top {
       background: var(--accent);
-      color: #fff;
-      padding: 12px 18px;
+      color: #ffffff;
+      padding: 10px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 14px;
+      font-weight: 700;
     }
     .refresh-btn {
-      background: rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.25);
       border: none;
-      color: #fff;
-      padding: 5px 10px;
-      border-radius: 8px;
+      color: #ffffff;
+      padding: 4px 10px;
+      border-radius: 6px;
       font-size: 12px;
+      font-weight: 700;
       cursor: pointer;
     }
-    .body-pad { padding: 18px; }
+    .body-pad { padding: 12px 14px; }
     .summary {
       font-size: 15px;
-      font-weight: 600;
-      padding-bottom: 14px;
+      font-weight: 700;
+      color: #000000;
+      padding-bottom: 10px;
       border-bottom: 1px dashed var(--line);
-      margin-bottom: 14px;
+      margin-bottom: 10px;
       word-break: keep-all;
     }
     .grid-6 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 16px;
+      gap: 7px;
+      margin-bottom: 10px;
     }
     .metric-box {
       background: #faf7f0;
       border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 10px 12px;
+      border-radius: 8px;
+      padding: 7px 10px;
     }
-    .m-label { font-size: 11px; color: var(--muted); }
-    .m-val { font-size: 16px; font-weight: 700; margin-top: 2px; }
-    .m-chg { font-size: 11px; font-weight: 600; margin-left: 4px; }
+    .m-label { font-size: 12px; font-weight: 700; color: var(--muted); }
+    .m-val { font-size: 16px; font-weight: 800; color: #000000; margin-top: 2px; }
+    .m-chg { font-size: 12px; font-weight: 700; margin-left: 4px; }
     .up { color: var(--good); }
     .down { color: var(--bad); }
 
     .section-title {
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--muted);
-      margin: 14px 0 8px;
-      letter-spacing: 0.3px;
+      margin: 9px 0 5px;
     }
     .mood-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
+      gap: 6px;
     }
     .mood-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 8px 10px;
+      padding: 6px 9px;
       border: 1px solid var(--line);
       border-radius: 8px;
       font-size: 13px;
+      font-weight: 700;
     }
     .badge {
       font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
+      font-weight: 800;
+      padding: 2px 7px;
       border-radius: 999px;
     }
     .b-good { background: var(--good-bg); color: var(--good); }
@@ -124,18 +125,21 @@
 
     .info-line {
       font-size: 13px;
-      padding: 9px 12px;
+      font-weight: 600;
+      color: #000000;
+      padding: 7px 10px;
       background: #faf7f0;
       border-radius: 8px;
       border: 1px solid var(--line);
       word-break: keep-all;
     }
-    .app-only { margin-top: 18px; padding-top: 16px; border-top: 2px solid var(--line); }
+    .app-only { margin-top: 16px; padding-top: 14px; border-top: 2px solid var(--line); }
     body.widget-mode .app-only { display: none; }
-    ul.clean-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    ul.clean-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
     ul.clean-list li {
       font-size: 13px;
-      padding: 9px 12px;
+      font-weight: 600;
+      padding: 8px 10px;
       background: #faf7f0;
       border-radius: 8px;
       border: 1px solid var(--line);
@@ -164,7 +168,6 @@
       <div class="section-title">주요 뉴스</div>
       <div class="info-line" id="top-news">-</div>
 
-      <!-- 전체 앱 전용 영역 -->
       <div class="app-only">
         <div class="section-title">추가 지표 (나스닥 · 유가 · 금)</div>
         <div class="grid-6" id="extra-metrics"></div>
@@ -255,12 +258,12 @@
         document.getElementById("check-today").innerHTML =
           (d.check_today || []).map((x, i) => `<li>${i + 1}. ${x}</li>`).join("");
       } catch (e) {
-        document.getElementById("summary").textContent = "데이터를 아직 불러올 수 없습니다. GitHub Actions를 먼저 1회 실행해 주세요.";
+        document.getElementById("summary").textContent = "데이터를 불러올 수 없습니다.";
       }
     }
 
     loadData();
-    setInterval(loadData, 60 * 60 * 1000); // 1시간 무음 자동 갱신
+    setInterval(loadData, 60 * 60 * 1000);
   </script>
 </body>
 </html>
